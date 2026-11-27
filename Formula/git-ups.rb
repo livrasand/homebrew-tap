@@ -13,6 +13,16 @@ class GitUps < Formula
     end
   end
 
+  on_linux do
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/livrasand/git-ups/releases/download/v0.2.0/git-ups-linux-arm64"
+      sha256 "9aa466ed9d0b2b0039c4cfc4f58cd25911c847c4ba53617b9dbdabe23bde2196"
+    elsif Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/livrasand/git-ups/releases/download/v0.2.0/git-ups-linux-amd64"
+      sha256 "6936d89854f396b638c00d046338649cff86fde6e7f09543ac9b847446b89d81"
+    end
+  end
+
   def install
     bin.install Dir["git-ups-*"].first => "git-gost"
     # comandos `git gost` y `git ups`
